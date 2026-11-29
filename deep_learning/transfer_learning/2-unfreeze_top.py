@@ -6,7 +6,7 @@
 def unfreeze_top_layers(model, n_layers):
     """Unfreeze the last n_layers of the base model."""
     base_model = next(
-        (layer for layer in model.layers if isinstance(layer, keras.Model)),
+        (layer for layer in model.layers if hasattr(layer, "layers")),
         model,
     )
 
