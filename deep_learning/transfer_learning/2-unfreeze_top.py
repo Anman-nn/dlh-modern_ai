@@ -2,8 +2,6 @@
 """Transfer Learning for Computer Vision
 """
 
-from tensorflow import keras
-
 
 def unfreeze_top_layers(model, n_layers):
     """Unfreeze the last n_layers of the base model."""
