@@ -10,7 +10,6 @@ def unfreeze_top_layers(model, n_layers):
         model,
     )
 
-    base_model.trainable = True
     first_trainable = len(base_model.layers) - n_layers
 
     for index, layer in enumerate(base_model.layers):
