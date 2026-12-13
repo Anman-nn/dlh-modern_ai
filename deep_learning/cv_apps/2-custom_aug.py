@@ -25,12 +25,10 @@ def custom_aug(image, bboxes, labels):
         ),
         seed=42,
     )
-
     result = transform(image=image, bboxes=bboxes, labels=labels)
 
     augmented_bboxes = np.asarray(
         result["bboxes"], dtype=np.float32
     ).reshape(-1, 4)
-    augmented_labels = [int(label) for label in result["labels"]]
-
+    augmented_labels = [str(label) for label in result["labels"]]
     return result["image"], augmented_bboxes, augmented_labels
