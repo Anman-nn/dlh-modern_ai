@@ -29,10 +29,7 @@ def train_with_augmentation(
     )
 
     if albumentations_transforms is not None:
-        aug_options = {
-            **disabled_native_aug,
-            "augmentations": albumentations_transforms,
-        }
+        aug_options = {"augmentations": albumentations_transforms}
     elif yolo_aug_params is not None:
         aug_options = dict(yolo_aug_params)
     elif augmentation:
