@@ -28,19 +28,21 @@ def train_with_augmentation(
         0.0,
     )
 
-    if not augmentation:
+    if albumentations_transforms is not None:
+        aug_options = {
+            **disabled_native_aug,
+            "augmentations": albumentations_transforms,
+        }
+    elif yolo_aug_params is not None:
+        aug_options = dict(yolo_aug_params)
+    elif augmentation:
+        aug_options = {}
+    else:
         aug_options = {
             **disabled_native_aug,
             "auto_augment": None,
             "erasing": 0.0,
         }
-    elif albumentations_transforms is not None:
-        aug_options = {
-            **disabled_native_aug,
-            "augmentations": albumentations_transforms,
-        }
-    else:
-        aug_options = dict(yolo_aug_params or {})
 
     train_size = max(imgsz) if isinstance(imgsz, tuple) else imgsz
 
