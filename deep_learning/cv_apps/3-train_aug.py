@@ -29,7 +29,11 @@ def train_with_augmentation(
     )
 
     if not augmentation:
-        aug_options = {**disabled_native_aug, "augmentations": []}
+        aug_options = {
+            **disabled_native_aug,
+            "auto_augment": None,
+            "erasing": 0.0,
+        }
     elif albumentations_transforms is not None:
         aug_options = {
             **disabled_native_aug,
