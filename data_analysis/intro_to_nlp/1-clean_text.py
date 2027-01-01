@@ -15,12 +15,10 @@ _DATASET_PLACEHOLDER_MAP = {
 }
 
 
-
 def normalize_unicode_punct(text):
     """Replace curly quotes, dashes, ellipses, etc. with ASCII equivalents."""
     text = re.sub(r"[\u2010-\u2015\u2212]", "-", text)
     return text.replace("\u2026", "...")
-
 
 
 def clean_text(text, replace_num=True, replace_url=True,
