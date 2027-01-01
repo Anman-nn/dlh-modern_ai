@@ -50,3 +50,5 @@ def tokenize_text(text, method="tweet"):
 
     if method == "split":
         return text.split()
+
+    raise ValueError("Invalid tokenizer method")
