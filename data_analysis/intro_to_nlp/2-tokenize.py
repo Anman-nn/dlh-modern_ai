@@ -36,7 +36,7 @@ def normalize_emoticons(tokens, emoticon_action="replace"):
     return result
 
 
-def tokenize_text(text, method="tweet")
+def tokenize_text(text, method="tweet"):
     """tokenize_text()
     """
     if not isinstance(text, str):
